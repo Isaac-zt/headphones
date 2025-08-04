@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA | Premium Headphones</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/loaders/GLTFLoader.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #000000 0%, #1a1a2e 100%);
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .glow {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        #canvas-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .scene-container {
+            width: 100%;
+            height: 500px;
+        }
+        @media (min-width: 768px) {
+            .scene-container {
+                height: 700px;
+            }
+        }
+        .color-option {
+            transition: all 0.3s ease;
+        }
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        .color-option.active {
+            border: 2px solid white;
+            transform: scale(1.1);
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-gray-900 bg-opacity-90 backdrop-filter backdrop-blur-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-blue-400">NOVA</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-blue-400 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                        <a href="#features" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium">Features</a>
+                        <a href="#products" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium">Products</a>
+                        <a href="#reviews" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium">Reviews</a>
+                        <a href="#contact" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-md text-sm font-medium transition duration-300">
+                        Pre-order Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Model -->
+    <section id="home" class="hero-gradient pt-24 pb-16 md:pt-32 md:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex items-center justify-between">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                        Immerse in <span class="text-blue-400">Pure Sound</span>
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-8 max-w-lg">
+                        Experience audio like never before with NOVA's revolutionary noise-canceling technology and premium materials.
+                    </p>
+                    <div class="flex space-x-4">
+                        <button class="bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-md text-sm font-medium transition duration-300">
+                            Buy Now
+                        </button>
+                        <button class="border border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white px-6 py-3 rounded-md text-sm font-medium transition duration-300">
+                            Learn More
+                        </button>
+                    </div>
+                    <div class="mt-8 flex items-center space-x-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400 mr-2"></i>
+                            <span>4.9/5</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-headphones text-blue-400 mr-2"></i>
+                            <span>50+ Hours Playtime</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 scene-container" id="headphone-model">
+                    <!-- 3D Model will be rendered here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Premium Features</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Engineered for perfection, designed for comfort</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-700 p-8 rounded-xl hover:bg-gray-600 transition duration-300">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-volume-up text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">Active Noise Canceling</h3>
+                    <p class="text-gray-300 text-center">
+                        Block out the world with our advanced noise-canceling technology that adapts to your environment.
+                    </p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-xl hover:bg-gray-600 transition duration-300">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-battery-full text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">50+ Hour Battery</h3>
+                    <p class="text-gray-300 text-center">
+                        Enjoy uninterrupted listening with an industry-leading battery life that lasts for days.
+                    </p>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-xl hover:bg-gray-600 transition duration-300">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-touch text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center">Intuitive Touch Controls</h3>
+                    <p class="text-gray-300 text-center">
+                        Effortlessly control your music, calls, and voice assistant with simple touch gestures.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Customization -->
+    <section id="products" class="py-16 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Customize Your NOVA</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Choose your perfect combination of style and sound</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <div class="scene-container" id="custom-model">
+                        <!-- Customizable 3D Model will be rendered here -->
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h3 class="text-2xl font-semibold mb-6">NOVA Pro X</h3>
+                    <p class="text-gray-300 mb-8">
+                        Our flagship model featuring premium materials, unparalleled sound quality, and all-day comfort.
+                    </p>
+                    <div class="mb-8">
+                        <h4 class="text-lg font-medium mb-4">Choose Color</h4>
+                        <div class="flex space-x-4">
+                            <div class="color-option w-10 h-10 rounded-full bg-gray-700 cursor-pointer active" data-color="gray"></div>
+                            <div class="color-option w-10 h-10 rounded-full bg-blue-900 cursor-pointer" data-color="blue"></div>
+                            <div class="color-option w-10 h-10 rounded-full bg-red-900 cursor-pointer" data-color="red"></div>
+                            <div class="color-option w-10 h-10 rounded-full bg-green-900 cursor-pointer" data-color="green"></div>
+                            <div class="color-option w-10 h-10 rounded-full bg-white cursor-pointer" data-color="white"></div>
+                        </div>
+                    </div>
+                    <div class="mb-8">
+                        <h4 class="text-lg font-medium mb-4">Choose Material</h4>
+                        <div class="flex space-x-4">
+                            <button class="px-4 py-2 bg-gray-700 rounded-md hover:bg-gray-600 transition">Leather</button>
+                            <button class="px-4 py-2 bg-gray-700 rounded-md hover:bg-gray-600 transition">Suede</button>
+                            <button class="px-4 py-2 bg-gray-700 rounded-md hover:bg-gray-600 transition">Memory Foam</button>
+                        </div>
+                    </div>
+                    <div class="mb-8">
+                        <h4 class="text-lg font-medium mb-2">Price</h4>
+                        <p class="text-3xl font-bold text-blue-400">$349.99</p>
+                    </div>
+                    <button class="w-full bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-md text-sm font-medium transition duration-300">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Section -->
+    <section class="parallax py-32" style="background-image: url('https://images.unsplash.com/photo-1518604666860-9ed391f76460?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-6">Engineered for Perfection</h2>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                Every component is meticulously designed to deliver the purest audio experience possible.
+            </p>
+            <button class="border-2 border-white hover:bg-white hover:text-gray-900 px-8 py-3 rounded-md text-sm font-medium transition duration-300">
+                Explore Technology
+            </button>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-16 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">What Our Customers Say</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Join thousands of satisfied audiophiles worldwide</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-700 p-8 rounded-xl">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        "The sound quality is absolutely phenomenal. I've never heard such clarity and depth in headphones before."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 mr-4"></div>
+                        <div>
+                            <h4 class="font-medium">Alex Johnson</h4>
+                            <p class="text-sm text-gray-400">Music Producer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-xl">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        "The comfort is unreal. I can wear these for hours without any discomfort. The noise cancellation is a game changer."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 mr-4"></div>
+                        <div>
+                            <h4 class="font-medium">Sarah Miller</h4>
+                            <p class="text-sm text-gray-400">Frequent Traveler</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-700 p-8 rounded-xl">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        "Best investment I've made in audio gear. The battery life is insane and the build quality is premium."
+                    </p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 mr-4"></div>
+                        <div>
+                            <h4 class="font-medium">Michael Chen</h4>
+                            <p class="text-sm text-gray-400">Audiophile</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex items-center justify-between">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Have Questions?</h2>
+                    <p class="text-gray-300 mb-8 max-w-lg">
+                        Our customer support team is available 24/7 to answer any questions you might have about our products.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone-alt text-blue-400 mr-4"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-blue-400 mr-4"></i>
+                            <span>support@novaaudio.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-blue-400 mr-4"></i>
+                            <span>123 Audio Street, Soundville, CA 90210</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <form class="bg-gray-800 p-8 rounded-xl">
+                        <div class="mb-6">
+                            <label for="name" class="block text-sm font-medium mb-2">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 bg-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-6">
+                            <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 bg-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 bg-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-md text-sm font-medium transition duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-blue-400 mb-4">NOVA</h3>
+                    <p class="text-gray-400">
+                        Premium audio products designed for those who demand the best in sound quality and comfort.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Products</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Headphones</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Earbuds</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Speakers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Warranty</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Returns</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-500 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-pink-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="text-lg font-semibold mb-2">Subscribe</h4>
+                        <div class="flex">
+                            <input type="email" placeholder="Your email" class="px-4 py-2 bg-gray-700 rounded-l-md focus:outline-none w-full">
+                            <button class="bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-r-md">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2023 NOVA Audio. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 3D Model Viewer for Hero Section
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Three.js scene for hero section
+            const heroContainer = document.getElementById('headphone-model');
+            const heroScene = new THREE.Scene();
+            const heroCamera = new THREE.PerspectiveCamera(75, heroContainer.clientWidth / heroContainer.clientHeight, 0.1, 1000);
+            
+            const heroRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            heroRenderer.setSize(heroContainer.clientWidth, heroContainer.clientHeight);
+            heroRenderer.setClearColor(0x000000, 0);
+            heroContainer.appendChild(heroRenderer.domElement);
+            
+            // Add lights
+            const ambientLight = new THREE.AmbientLight(0x404040);
+            heroScene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            directionalLight.position.set(1, 1, 1);
+            heroScene.add(directionalLight);
+            
+            // Add a point light for highlights
+            const pointLight = new THREE.PointLight(0xffffff, 1, 100);
+            pointLight.position.set(5, 5, 5);
+            heroScene.add(pointLight);
+            
+            // Create a placeholder headphone model (in a real app, you would load a GLTF model)
+            const geometry = new THREE.SphereGeometry(1, 32, 32);
+            const material = new THREE.MeshPhongMaterial({ 
+                color: 0x3b82f6,
+                specular: 0x111111,
+                shininess: 30
+            });
+            const headphone = new THREE.Mesh(geometry, material);
+            heroScene.add(headphone);
+            
+            // Position camera
+            heroCamera.position.z = 3;
+            
+            // Add orbit controls
+            const controls = new THREE.OrbitControls(heroCamera, heroRenderer.domElement);
+            controls.enableZoom = false;
+            controls.enablePan = false;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 2;
+            
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+                controls.update();
+                heroRenderer.render(heroScene, heroCamera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                heroCamera.aspect = heroContainer.clientWidth / heroContainer.clientHeight;
+                heroCamera.updateProjectionMatrix();
+                heroRenderer.setSize(heroContainer.clientWidth, heroContainer.clientHeight);
+            });
+            
+            // Customization model viewer
+            const customContainer = document.getElementById('custom-model');
+            const customScene = new THREE.Scene();
+            const customCamera = new THREE.PerspectiveCamera(75, customContainer.clientWidth / customContainer.clientHeight, 0.1, 1000);
+            
+            const customRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            customRenderer.setSize(customContainer.clientWidth, customContainer.clientHeight);
+            customRenderer.setClearColor(0x000000, 0);
+            customContainer.appendChild(customRenderer.domElement);
+            
+            // Add lights for customization scene
+            const customAmbientLight = new THREE.AmbientLight(0x404040);
+            customScene.add(customAmbientLight);
+            
+            const customDirectionalLight = new THREE.DirectionalLight(0xffffff, 1);
+            customDirectionalLight.position.set(1, 1, 1);
+            customScene.add(customDirectionalLight);
+            
+            // Create a more detailed placeholder for customization
+            const customGeometry = new THREE.TorusKnotGeometry(0.8, 0.3, 100, 16);
+            const customMaterial = new THREE.MeshPhongMaterial({ 
+                color: 0x666666,
+                specular: 0x111111,
+                shininess: 30
+            });
+            const customHeadphone = new THREE.Mesh(customGeometry, customMaterial);
+            customScene.add(customHeadphone);
+            
+            // Position camera
+            customCamera.position.z = 3;
+            
+            // Add orbit controls for customization
+            const customControls = new THREE.OrbitControls(customCamera, customRenderer.domElement);
+            customControls.enableZoom = true;
+            customControls.enablePan = false;
+            
+            // Color selection functionality
+            const colorOptions = document.querySelectorAll('.color-option');
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Change model color based on selection
+                    const color = this.getAttribute('data-color');
+                    let colorValue;
+                    
+                    switch(color) {
+                        case 'gray':
+                            colorValue = 0x666666;
+                            break;
+                        case 'blue':
+                            colorValue = 0x1e40af;
+                            break;
+                        case 'red':
+                            colorValue = 0x991b1b;
+                            break;
+                        case 'green':
+                            colorValue = 0x166534;
+                            break;
+                        case 'white':
+                            colorValue = 0xf3f4f6;
+                            break;
+                        default:
+                            colorValue = 0x666666;
+                    }
+                    
+                    customHeadphone.material.color.setHex(colorValue);
+                });
+            });
+            
+            // Animation loop for customization scene
+            function customAnimate() {
+                requestAnimationFrame(customAnimate);
+                customControls.update();
+                customRenderer.render(customScene, customCamera);
+            }
+            
+            customAnimate();
+            
+            // Handle window resize for customization scene
+            window.addEventListener('resize', function() {
+                customCamera.aspect = customContainer.clientWidth / customContainer.clientHeight;
+                customCamera.updateProjectionMatrix();
+                customRenderer.setSize(customContainer.clientWidth, customContainer.clientHeight);
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
